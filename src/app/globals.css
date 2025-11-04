@@ -40,3 +40,28 @@ a {
     color-scheme: dark;
   }
 }
+
+.custom-card {
+  max-height: 300px;   /* adjust the height to reduce “length” of card */
+  overflow: hidden;     
+  border: none;         /* optional: remove default border if you want cleaner look */
+}
+
+.custom-card .card-img-top {
+  object-fit: contain;
+  max-height: 140px;    /* reduce image height for compact card */
+  width: auto;
+  margin: 0 auto;
+  padding: 0.75rem;
+}
+
+.custom-card .card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+}
+
+/* Use a stronger shadow - you can adjust the intensity */
+.shadow-lg {
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15) !important;
+}
