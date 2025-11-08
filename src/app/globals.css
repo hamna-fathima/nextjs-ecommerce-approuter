@@ -65,3 +65,10 @@ a {
 .shadow-lg {
   box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15) !important;
 }
+
+/* home */
+.head-section {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(120deg, #b0f4e6, #ffdeec);
+}

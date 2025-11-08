@@ -1,52 +1,17 @@
-"use client"
-import { useCart } from "@/app/context/cartContext";
+// "use client";
 import Link from "next/link";
-import React from "react";
+import styles from "../../styles/nav.module.css";
 
-export const metadata = {
-
-
-  title: "Mystore",
-};
-
-export default function Navigation() {
-  const { getCartCount } = useCart();
+export default function Header() {
   return (
-    <div className="d-flex space-between mt-2">
-      <ul className="nav nav-underline">
-        <li className="nav-item">
-          <Link className="nav-link" aria-current="page" href="/">
-            Home
-          </Link>
-        </li>
-        <li className="nav-item">
-          <Link className="nav-link" href="/products">
-            Products
-          </Link>
-        </li>
-        <li className="nav-item">
-          <Link className="nav-link" href="/about-us">
-            About Us
-          </Link>
-        </li>
-        <li className="nav-item">
-          <Link className="nav-link" href="/contact-us">
-            Contact Us
-          </Link>
-        </li>
-        <li className="nav-item">
-          <Link className="nav-link position-relative" href="/carts">
-            Cart
-            {getCartCount() > 0 && (
-              <span className="position-absolute top-3 start-100 translate-middle badge rounded-pill bg-danger">
-                {getCartCount()}
-                <span className="visually-hidden">items in cart</span>
-              </span>
-            )}
-          </Link>
-        </li>
-      </ul>
-    </div>
+    <header className={styles.header}>
+      <Link href="/" className={styles.logo}>MyStore</Link>
+      <nav className={styles.nav}>
+        <Link href="/products">Products</Link>
+        <Link href="/carts">Cart</Link>
+        <Link href="/about-us">About</Link>
+        <Link href="/contact-us">Contact</Link>
+      </nav>
+    </header>
   );
 }
-

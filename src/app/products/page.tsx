@@ -1,8 +1,9 @@
-import { Metadata } from "next";
-import ProductCard from "../components/product-card/ProductCard";
+
+// import { Metadata } from "next";
+// import ProductCard from "../components/product-card/ProductCard";
 import { ProductService } from "../services/products-services";
 import { cookies, headers } from "next/headers";
-import GotoCartButton from "../components/GotoCartButton";
+// import GotoCartButton from "../components/GotoCartButton";
 import Link from "next/link";
 import { Suspense } from "react";
 import ProductList from "../components/ProductList";
@@ -12,12 +13,12 @@ async function getProducts() {
   return productResp;
 }
 
-export const metadata: Metadata = {
-  title:"Products List Page"
-}
+// export const metadata: Metadata = {
+//   title:"Products List Page"
+// }
 
 export default async function products(props:any) {
-  const products = await getProducts();
+  // const products = await getProducts();
 
   console.log("Products page executed", props);
   const cookieList = await cookies();
@@ -32,7 +33,7 @@ export default async function products(props:any) {
 
   return (
     <div>
-      <GotoCartButton />
+      {/* <GotoCartButton /> */}
       <h3>Products List</h3>
       <Link href="#recommended" prefetch={false}>Go to Recommended Section</Link>
       <Suspense fallback={<span style={{color: 'red'}}>Loading...</span>}>

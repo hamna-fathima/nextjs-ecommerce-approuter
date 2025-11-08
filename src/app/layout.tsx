@@ -29,15 +29,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
+  
+   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>
         <CartProvider>
-        <div className="container">
           <Navigation />
-          {children}
+          <main style={{ minHeight: "80vh", padding: "20px" }}>{children}</main>
           <Footer />
-        </div>
         </CartProvider>
       </body>
     </html>

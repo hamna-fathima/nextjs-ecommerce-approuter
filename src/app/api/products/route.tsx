@@ -1,7 +1,7 @@
 import { cookies, headers } from "next/headers";
 
 
-export async function GET(request: Request) {
+export async function GET() {
     const data = [{
         id:1,
         title: 'T-Shirts'

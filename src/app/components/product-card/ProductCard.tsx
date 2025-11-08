@@ -1,50 +1,41 @@
+// "use client";
+// import Link from "next/link";
+// import styles from "../../styles/product.module.css";
 
+// export default function ProductCard({ product }: any) {
+//   return (
+//     <Link href={`/products/${product.id}`}>
+//       <div className={styles.card}>
+//         <img src={product.image} alt={product.title} width={150} height={150} />
+//         <h4>{product.title.slice(0, 30)}...</h4>
+//         <p className={styles.price}>₹ {product.price}</p>
+//       </div>
+//     </Link>
+//   );
+// }
 "use client";
-
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { useCart } from "../../context/cartContext";
-import styles from "../../styles/ProductCard.module.css";
+import Link from "next/link";
+import { useContext } from "react";
+import { CartContext } from "@/app/context/cartContext";
+import styles from "../../styles/product.module.css";
+// import Image from "next/image";
 
 export default function ProductCard({ product }: any) {
-  const router = useRouter();
-  const { addToCart } = useCart();
-  const [isAdding, setIsAdding] = useState(false);
-
-  const handleAddToCart = () => {
-    setIsAdding(true);
-    addToCart(product);
-    setTimeout(() => setIsAdding(false), 500);
-  };
+  const { addToCart } = useContext(CartContext);
 
   return (
-    <div className={styles.cardContainer}>
-      <img
-        src={product.image}
-        alt={product.title}
-        className={styles.productImage}
-      />
-      <p className={styles.productTitle}>{product.title}</p>
+    <div className={styles.card}>
+      <Link href={`/products/${product.id}`}>
+        <img src={product.image} alt={product.title} width={150} height={150} />
+        <h4>{product.title.slice(0, 30)}...</h4>
+        <p className={styles.price}>₹ {product.price}</p>
+      </Link>
 
       <button
-        className={`${styles.button} ${styles.addButton}`}
-        onClick={handleAddToCart}
+        className={styles.cartButton}
+        onClick={() => addToCart(product)} 
       >
-        {isAdding ? "Adding..." : "Add to Cart"}
-      </button>
-
-      <button
-        className={`${styles.button} ${styles.detailsButton}`}
-        onClick={() => router.push(`/products/${product.id}`)}
-      >
-        Details
-      </button>
-
-      <button
-        className={`${styles.button} ${styles.samePageButton}`}
-        onClick={() => router.push("/products?title=" + product.title)}
-      >
-        Same Page Navigation
+        Add to Cart
       </button>
     </div>
   );
